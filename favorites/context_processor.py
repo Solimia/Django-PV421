@@ -1,4 +1,4 @@
-from favorites.favorites import get_count_of_favorite_barbers
+from favorites.favorites import get_count_of_favorite_masters
 
-def favorite_barbers_count(request):
-    return { 'fav_count': get_count_of_favorite_barbers(request) }
+def favorite_masters_count(request):
+    return { 'fav_count': get_count_of_favorite_masters(request) }

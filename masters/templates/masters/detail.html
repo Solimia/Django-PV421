@@ -1,0 +1,77 @@
+{% extends "layout.html" %} {% block content %}
+<div class="d-flex align-items-center gap-2 my-2">
+  <a href="javascript:history.back()" class="btn btn-sm">
+    <i class="fa-solid fa-arrow-left"></i>
+  </a>
+  <h1 class="mb-0">Master Details</h1>
+</div>
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-body text-center">
+        {% if master.photo %}
+        <img
+          style="
+            height: 150px;
+            width: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+          "
+          src="{{master.photo.url}}"
+          alt="{{ master.name }}"
+          class="mb-3"
+        />
+        {% else %}
+        <img
+          style="
+            height: 150px;
+            width: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+          "
+          src="https://img.freepik.com/premium-vector/vector-flat-man-avatar-no-face-with-hairstyle-beard_574806-4741.jpg"
+          alt="{{ master.name }}"
+          class="mb-3"
+        />
+        {% endif %}
+        <h5 class="card-title">{{ master.name }}</h5>
+        <p class="card-text text-muted">{{ master.position }}</p>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge text-bg-primary"
+            >{{ master.experience }} yrs exp</span
+          >
+          <span class="badge text-bg-success">{{ master.rating }}/5</span>
+        </div>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">
+          <strong>Birthdate:</strong> {{ master.birthdate }}
+        </li>
+        <li class="list-group-item">
+          <strong>Phone:</strong>
+          <a href="tel:{{ master.phone }}">{{ master.phone }}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card h-100">
+      <div class="card-header">About</div>
+      <div class="card-body">
+        <p class="mb-1"><strong>Name:</strong> {{ master.name }}</p>
+        <p class="mb-1"><strong>Position:</strong> {{ master.position }}</p>
+        <p class="mb-1">
+          <strong>Experience:</strong> {{ master.experience }} years
+        </p>
+        <p class="mb-1"><strong>Rating:</strong> {{ master.rating }} / 5</p>
+        <p class="mb-1"><strong>Birthdate:</strong> {{ master.birthdate }}</p>
+        <p class="mb-0">
+          <strong>Phone:</strong>
+          <a href="tel:{{ master.phone }}">{{ master.phone }}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

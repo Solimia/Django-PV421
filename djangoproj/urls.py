@@ -9,7 +9,7 @@ urlpatterns = [
     path('', include('home.urls')),
     path('admin/', admin.site.urls),
     path('favorites/', include('favorites.urls')),
-    path('barbers/', include('barbers.urls')),
+    path('masters/', include('masters.urls')),
     path('login/', CustomLoginView.as_view(), name='login'),
     path('api/', include('api.urls')),
 ]

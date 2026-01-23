@@ -1,14 +1,14 @@
 {% extends "layout.html" %} {% block content %}
-<h1 class="my-4">Welcome to the Barber Shop</h1>
+<h1 class="my-4">Welcome to the Master Shop</h1>
 <p>
-  Discover the best barbers in town! Browse through our list of skilled
+  Discover the best masters in town! Browse through our list of skilled
   professionals and find the perfect match for your grooming needs.
 </p>
 {% if bookings %}
 <h2>Current Bookings</h2>
 <ul>
   {% for booking in bookings %}
-  <li>{{ booking.customer_name }} has an appointment with {{ booking.barber.name }} on {{ booking.appointment_date }}</li>
+  <li>{{ booking.customer_name }} has an appointment with {{ booking.master.name }} on {{ booking.appointment_date }}</li>
   {% endfor %}
 </ul>
 {% else %}
@@ -17,5 +17,5 @@
 
 <a href="/book" class="btn btn-success mt-3">Book Service</a>
 
-<a href="/barbers/list" class="btn btn-primary mt-3">View Barbers</a>
+<a href="/masters/list" class="btn btn-primary mt-3">View Masters</a>
 {% endblock %}

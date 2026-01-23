@@ -1,0 +1,59 @@
+{% extends "layout.html" %} {% block content %}
+
+<div class="container mt-5">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h1>Our Masters</h1>
+      <p class="text-muted">Meet our experienced team</p>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    {% for master in masters %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card h-100 shadow-sm">
+        <img
+          src="{% if master.photo %}{{ master.photo.url }}{% else %}https://img.freepik.com/premium-vector/vector-flat-man-avatar-no-face-with-hairstyle-beard_574806-4741.jpg{% endif %}"
+          class="card-img-top"
+          alt="{{ master.name }}"
+          style="height: 300px; object-fit: cover"
+        />
+        <div class="card-body">
+          <h5 class="card-title">
+            {{ master.name }} {% if master.id in fav_masters %}
+            <a
+              href="/favorites/remove/{{master.id}}/master_index"
+              style="color: darkred"
+            >
+              <i class="fa-solid fa-star"></i>
+            </a>
+            {% else %}
+            <a
+              href="/favorites/add/{{master.id}}/master_index"
+              style="color: darkred"
+            >
+              <i class="fa-regular fa-star"></i>
+            </a>
+            {% endif %}
+          </h5>
+          <p class="card-text text-muted mb-2">
+            <strong>Position:</strong> {{ master.position }}
+          </p>
+          <p class="card-text mb-3">
+            <strong>Experience:</strong> {{ master.experience }} years
+          </p>
+        </div>
+        <div class="card-footer bg-transparent border-top">
+          <a
+            href="{% url 'master_detail' master.pk %}"
+            class="btn btn-primary btn-sm w-100 mb-2"
+            >Details</a
+          >
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

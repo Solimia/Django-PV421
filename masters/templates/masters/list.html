@@ -1,0 +1,61 @@
+{% extends "layout.html" %} {% block content %}
+<a class="btn btn-primary mt-3" href="/masters/create">Create New Master</a>
+
+<h1 class="my-2">Master List</h1>
+<table id="masterTable" class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Name</th>
+      <th scope="col">Photo</th>
+      <th scope="col">Position</th>
+      <th scope="col">Experience</th>
+      <th scope="col">Age</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for master in masters %}
+    <tr class="align-middle">
+      <th scope="row">{{ master.id }}</th>
+      <td>
+        <a href="/masters/{{ master.id }}"> {{ master.name }} </a>
+      </td>
+      <td>
+        {% if master.photo %}
+        <img
+          style="height: 50px"
+          src="{{master.photo.url}}"
+          alt="{{ master.name }}"
+        />
+        {% else %}
+        <img
+          style="height: 50px"
+          src="https://img.freepik.com/premium-vector/vector-flat-man-avatar-no-face-with-hairstyle-beard_574806-4741.jpg"
+          alt="{{ master.name }}"
+        />
+        {% endif %}
+      </td>
+      <td>{{ master.position }}</td>
+      <td>{{ master.birthdate }}</td>
+      <td>{{ master.experience }}</td>
+      <td>
+        <a href="/masters/edit/{{ master.id }}" class="btn btn-sm text-primary">
+          <i class="fa-solid fa-pencil"></i>
+        </a>
+        <a
+          href="/masters/delete/{{ master.id }}"
+          class="btn btn-sm text-danger"
+        >
+          <i class="fa-solid fa-trash-can"></i>
+        </a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5" class="text-muted">No masters found.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
