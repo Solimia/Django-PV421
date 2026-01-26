@@ -13,7 +13,7 @@ def book_service(request):
 
     Booking.objects.create(
         master_id=Master.objects.first().id,
-        customer_name="Vlad",
+        customer_name="Vitalina",
         appointment_date="2026-01-13 14:00",
         contact_phone="+1234567890"
     )
